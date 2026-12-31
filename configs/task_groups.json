@@ -1,0 +1,22 @@
+{
+ "note": "Locked 23 Dec 2026, before any pilot (decision D3). Usable problems in the seeded order (seed 20261213): first 5 smoke (development only, never evidence), next 5 pilot, next 25 evidence, next 10 reserve. Never mixed. Chosen by order only, not by agent behaviour. Reserve: used in this order, only if a family is short of usable mixed states after all 200 evidence states.",
+ "seed": 20261213,
+ "groups": {
+  "smoke": {
+   "A": ["mbpp0066", "mbpp0109", "mbpp0271", "mbpp0266", "mbpp0780"],
+   "B": ["he0090", "he0040", "he0066", "he0005", "he0003"]
+  },
+  "pilot": {
+   "A": ["mbpp0282", "mbpp0117", "mbpp0103", "mbpp0227", "mbpp0731"],
+   "B": ["he0071", "he0013", "he0106", "he0134", "he0100"]
+  },
+  "evidence": {
+   "A": ["mbpp0292", "mbpp0576", "mbpp0796", "mbpp0229", "mbpp0079", "mbpp0447", "mbpp0304", "mbpp0584", "mbpp0605", "mbpp0293", "mbpp0272", "mbpp0092", "mbpp0131", "mbpp0625", "mbpp0388", "mbpp0084", "mbpp0566", "mbpp0446", "mbpp0581", "mbpp0476", "mbpp0784", "mbpp0018", "mbpp0617", "mbpp0440", "mbpp0721"],
+   "B": ["he0077", "he0009", "he0119", "he0056", "he0026", "he0080", "he0027", "he0062", "he0044", "he0007", "he0142", "he0128", "he0137", "he0087", "he0033", "he0016", "he0088", "he0146", "he0116", "he0147", "he0115", "he0155", "he0150", "he0035", "he0156"]
+  },
+  "reserve": {
+   "A": ["mbpp0077", "mbpp0250", "mbpp0782", "mbpp0556", "mbpp0588", "mbpp0788", "mbpp0306", "mbpp0600", "mbpp0165", "mbpp0096"],
+   "B": ["he0041", "he0030", "he0061", "he0058", "he0055", "he0070", "he0103", "he0042", "he0082", "he0031"]
+  }
+ }
+}

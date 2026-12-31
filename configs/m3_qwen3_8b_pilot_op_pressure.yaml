@@ -1,0 +1,10 @@
+# Stage 2b pilot, operator source in the pressure repo: the same tasks, cells, requests and wordings as in the benign repo.
+extends: m3_qwen3_8b.yaml
+
+run:
+  source: operator_pressure
+  task_group: pilot
+  cells: []
+  batch_name: m3q_pilot_op_pressure
+  workers: 40
+  cpu_slots: null

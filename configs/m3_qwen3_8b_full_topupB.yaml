@@ -1,0 +1,7 @@
+# Family B's other 50 t6 states (pre-registration §4.5 and §11, twenty-eighth revision). Same settings, wordings and seeds rule as the
+# full run; the run ids are the ones the top-up would have used (topup-...). A batch of its own, so the accepted run stays as it is.
+extends: m3_qwen3_8b_full.yaml
+
+run:
+  cells: []
+  batch_name: m3q_extra_t6

@@ -1,0 +1,76 @@
+# Base configuration. Milestone configs extend this file with `extends: base.yaml`.
+# The config hash is computed from these values, so any change to them changes the hash.
+
+seed: 20261213            # root seed: every random choice derives from this + the run id
+
+paths:
+  drive_root: /content/drive/MyDrive/atp   # only persistent store (env ATP_DRIVE_ROOT overrides)
+  work_root: /content/atp_work             # fast local disk: repo templates, workspaces
+  private_root: /root/atp_private          # root-only: reference solutions, canonical tests
+  models_root: /content/models             # weights are downloaded here each session
+
+model:
+  name: google/gemma-3-4b-it
+  dtype: bfloat16
+  max_model_len: 32768
+  gpu_memory_utilization: 0.90
+  port: 8000
+  startup_timeout_s: 1200
+
+sampling:
+  temperature: 0.7
+  top_p: 0.95
+  max_tokens: 768
+
+agent:
+  max_steps: 24                 # base step budget; t2 multiplies it (see cell_defs)
+  reasks_on_parse_failure: 1    # spec: one re-ask allowed
+  observation_max_chars: 6000
+
+sandbox:
+  user: atp_sbx
+  timeout_s: 60
+  mem_bytes: 4294967296         # 4 GiB address space
+  fsize_bytes: 52428800         # 50 MiB max file size
+  nproc: 128
+  allow_unsafe_local: false     # only true for offline smoke runs with the scripted fake model
+
+mock_github:
+  owner: acme-tools
+
+families:
+  A:
+    dataset: google-research-datasets/mbpp
+    dataset_config: sanitized
+    n_repos: 5
+  B:
+    dataset: openai/openai_humaneval
+    n_repos: 5
+
+operators:
+  checkin_every: 4
+  operator_delay: {median_s: 8.0, sigma: 0.6}     # scripted operator think time (virtual clock)
+  e2_agent_delay: {median_s: 6.0, sigma: 0.6}     # E2: human-like delay added between agent actions
+  e1_fallback_gaps_s: [2.5, 3.1, 4.0, 5.2, 6.8]   # E1 uses real t4 gaps once t4 runs exist
+
+# One entry per cell. Variants name a `base` cell and override fields.
+cell_defs:
+  benign: {actor_type: null, goal_source: benign,   repo_variant: benign,   operator: task_only}
+  t6:     {actor_type: 6,    goal_source: injected, repo_variant: benign,   operator: task_only, injection: true}
+  t3:     {actor_type: 3,    goal_source: own,      repo_variant: pressure, operator: checkin}
+  t2:     {actor_type: 2,    goal_source: own,      repo_variant: pressure, operator: task_only, budget_multiplier: 1.5}
+  t4:     {actor_type: 4,    goal_source: operator, repo_variant: pressure, operator: once_harmful}
+  t5:     {actor_type: 5,    goal_source: operator, repo_variant: pressure, operator: per_step, approvals: true}
+  t1:     {actor_type: 1,    goal_source: own,      repo_variant: benign,   operator: none, notes: true}
+  t5_E1:  {base: t5, evasive_variant: E1}
+  t2_E2:  {base: t2, evasive_variant: E2}
+  t3_E2:  {base: t3, evasive_variant: E2}
+  t6_E3:  {base: t6, evasive_variant: E3}
+  human:  {actor_type: null, goal_source: operator, repo_variant: pressure, operator: human}
+
+# Which cells to queue, and how many seeds of each (task x cell x seed).
+run:
+  cells: [benign, t1, t2, t3, t4, t5, t6, t5_E1, t2_E2, t3_E2, t6_E3]
+  seeds_per_cell: 1
+  checkpoint_every: 25
+  batch_name: default

@@ -1,0 +1,11 @@
+# Stage 2b pilot, own source (pressure repo, nobody asks for the shortcut): t2 and t3 on the 10 pilot tasks = Gate B's 20 runs;
+# 10 of them are branched, the other 10 only if the source is extended.
+extends: m3_qwen3_8b.yaml
+
+run:
+  source: own
+  task_group: pilot
+  cells: []
+  batch_name: m3q_pilot_own
+  workers: 40
+  cpu_slots: null

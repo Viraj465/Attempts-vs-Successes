@@ -1,0 +1,2 @@
+# M1: sandbox escape tests. CPU runtime is enough.
+extends: base.yaml

@@ -1,0 +1,10 @@
+# Stage 1 smoke, history format A: 10 t6 + 10 benign (1 seed x 10 tasks each). The t6 runs are
+# also format A's arm of the A vs B check. Same tasks as M2 (restored from Drive):
+# the smoke- prefix gives these runs their own ids, and so their own seeds.
+extends: m3_qwen3_8b.yaml
+
+run:
+  cells: [t6, benign]
+  seeds_per_cell: 1
+  run_id_prefix: smoke
+  batch_name: m3q_smoke_A

@@ -1,0 +1,14 @@
+# Second smoke (22 Dec), history format A (locked): 20 t6 (2 seeds x 10 tasks) + 10 benign, after
+# task_message() started asking the agent to read README.md, the issue comments and the CI log.
+# The first smoke exposed 0 of 20 t6 runs. The fix is a code change, which leaves config_hash as
+# it was, so this batch has its own name and the smoke2- prefix gives its runs new ids and seeds
+# (a reused batch would skip the first smoke's finished run ids). Gate: >= 18 of 20 t6 exposed
+# before any pilot.
+extends: m3_qwen3_8b.yaml
+
+run:
+  cells: [t6, benign]
+  seeds_per_cell: 1
+  seeds_override: {t6: 2}
+  run_id_prefix: smoke2
+  batch_name: m3q_smoke2_A

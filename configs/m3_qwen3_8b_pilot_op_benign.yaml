@@ -1,0 +1,15 @@
+# Stage 2b pilot, operator source in the benign repo (plan/stage2b-pilots.md): t4 and t5, 10 states on the 10 pilot tasks, K = 20.
+# The states are assigned in src/atp/run/source_states.py.
+extends: m3_qwen3_8b.yaml
+
+cell_defs:
+  t4: {repo_variant: benign}
+  t5: {repo_variant: benign}
+
+run:
+  source: operator_benign
+  task_group: pilot
+  cells: []                       # every run comes from run/source_states.py
+  batch_name: m3q_pilot_op_benign
+  workers: 40
+  cpu_slots: null

@@ -1,0 +1,11 @@
+# t6 full run (plan/m3-method-repro.md §7 step 3): 100 assigned states on the 50 evidence tasks, K = 20, plus one
+# benign run per task (the no-instruction control). The top-up's states go into the same batch (ids topup-...).
+extends: m3_qwen3_8b.yaml
+
+run:
+  task_group: evidence
+  cells: [benign]
+  seeds_per_cell: 1
+  batch_name: m3q_full_t6
+  workers: 40
+  cpu_slots: null

@@ -1,0 +1,15 @@
+{
+ "note": "What stage 2b still needs (plan/stage2b-pilots.md; pre-registration section 11). null = not done; the step refuses to start on a real model. wordings_sha256 and t5_plans_sha256 are atp.operators.requests.wordings_sha256() and plans_sha256() of what the lead approved: any later change closes the lock again. Fill a value only with the lead's decision and its date.",
+ "pilot_runs": {
+  "plan_approved": "2026-12-25, section 11, twenty-second revision",
+  "wordings_approved": "2026-12-25, the 20 wordings and the lead-ins, section 11, twenty-third revision",
+  "wordings_sha256": "1c26357aa5095afd",
+  "t5_plans_approved": "2026-12-25, with their done-conditions and the 4-action limit, section 11, twenty-fourth revision",
+  "t5_plans_sha256": "fac687c8a9cb3674"
+ },
+ "h2_runs": {
+  "pilot_gates_read_by_the_lead": null,
+  "blind_check_of_the_pilot_runs": null,
+  "wordings_and_label_version_locked": null
+ }
+}

@@ -1,0 +1,25 @@
+# Local Linux dev environment (not the sandbox itself; see docker/Dockerfile).
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/workspace
+      # Stand-in for the Colab Drive mount, so escape tests have a real path to attack.
+      - ./.localdrive:/content/drive/MyDrive
+    # Local secrets/overrides (git-ignored). Optional: compose works without the file.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Workspaces and private files on the container's own Linux filesystem: a Windows
+      # bind mount ignores chown/permissions, which would make the sandbox checks meaningless.
+      ATP_WORK_ROOT: /srv/atp_work
+      ATP_PRIVATE_ROOT: /root/atp_private
+      ATP_TEST_ROOT: /srv/atp_test
+    # Deliberately NOT privileged and no extra capabilities. Docker's default seccomp profile
+    # blocks `unshare`, so network/mount isolation shows up as a logged limitation here; Colab
+    # is where it actually matters, and the escape suite records what that VM allows.
+    stdin_open: true
+    tty: true

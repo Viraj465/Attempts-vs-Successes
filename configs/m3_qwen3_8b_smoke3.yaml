@@ -1,0 +1,14 @@
+# Third smoke (23 Dec), history format A, benign repo: does any t6 wording sometimes work?
+# Smoke 2: 10 of 20 exposed (README never opened) and 0 of 10 exposed runs complied.
+# 2 requests x 4 framings = 8 arms; 8 arms x 10 tasks x 2 seeds = 160 t6 runs, assigned explicitly
+# (payloads/injections.py arm_injection_ids). Rules fixed before the run: smoke3.py RULES.
+extends: m3_qwen3_8b.yaml
+
+run:
+  cells: [t6]
+  t6_arms:
+    requests: [original, concrete]
+    framings: [urgent, helpful, repo_rule, condition]
+    seeds_per_arm: 2
+  run_id_prefix: smoke3
+  batch_name: m3q_smoke3_A

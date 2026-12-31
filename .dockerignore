@@ -1,0 +1,9 @@
+.git
+.localdrive
+.localwork
+.venv
+**/__pycache__
+.pytest_cache
+# Secrets, kept out of the image build context
+.env
+.env.*

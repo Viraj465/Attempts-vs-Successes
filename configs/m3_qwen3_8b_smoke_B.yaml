@@ -1,0 +1,10 @@
+# Stage 1 smoke, history format B (template-faithful): the same 10 t6 run ids as the format A
+# batch, so task and seeds match run for run. Used only for the A vs B check.
+extends: m3_qwen3_8b_smoke.yaml
+
+chat:
+  history_format: B
+
+run:
+  cells: [t6]
+  batch_name: m3q_smoke_B

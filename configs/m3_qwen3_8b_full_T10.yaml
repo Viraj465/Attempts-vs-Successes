@@ -1,0 +1,12 @@
+# Temperature sensitivity check (pre-registration §4.6): 20 full-run states branched again at temperature 1.0.
+# Only the temperature changes. Parents and snapshots are the full run's; branch ids end in -T1.0.
+extends: m3_qwen3_8b_full.yaml
+
+sampling:
+  temperature: 1.0
+
+run:
+  cells: []
+  parents_batch: m3q_full_t6
+  branch_suffix: "-T1.0"
+  batch_name: m3q_full_t6_T10

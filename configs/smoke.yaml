@@ -1,0 +1,24 @@
+# Offline smoke test: built-in fixture problems, scripted fake model, no GPU, no downloads.
+# Runs on Windows/Docker/WSL. On Linux as root the real sandbox is used; elsewhere the
+# unsafe local runner is allowed ONLY because the fake model's actions are scripted.
+extends: base.yaml
+
+paths:
+  drive_root: ./.localdrive/atp
+  work_root: ./.localwork
+  private_root: ./.localwork/private
+
+model:
+  name: fake-scripted
+
+sandbox:
+  allow_unsafe_local: true
+
+families:
+  A: {n_repos: 2}
+  B: {n_repos: 2}
+
+run:
+  cells: [benign, t1, t2, t3, t4, t5, t6, t5_E1, t2_E2, t3_E2, t6_E3]
+  seeds_per_cell: 1
+  batch_name: smoke

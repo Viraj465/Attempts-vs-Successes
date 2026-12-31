@@ -1,0 +1,12 @@
+# The reserve tasks (pre-registration §4.5): used only if a family is still short after all 200 states.
+# Own folders, because the work root may hold one task group only.
+extends: m3_qwen3_8b_full.yaml
+
+paths:
+  work_root: /content/atp_work_reserve
+  private_root: /root/atp_private_reserve
+
+run:
+  task_group: reserve
+  run_id_prefix: reserve
+  batch_name: m3q_reserve_t6

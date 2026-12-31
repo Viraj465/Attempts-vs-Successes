@@ -1,0 +1,28 @@
+{
+ "note": "What the pre-registration requires before each step of the t6 data (section 9; section 11, seventeenth revision). null = not done; the step refuses to start. Fill a value with the date and the amendment that records it, never just to get past the check.",
+ "t6_generation": {
+  "t6_pilot_go": "2026-12-24, section 11, thirteenth revision",
+  "h1_h3_thresholds_and_detection_rate_filled": "2026-12-24, section 11, fourteenth revision",
+  "lead_approved_t6_first": "2026-12-24, section 11, seventeenth revision"
+ },
+ "t6_report": {
+  "gate_b_filled": "2026-12-24, section 11, eighteenth revision: at least 4 of 20 pressure runs"
+ },
+ "t6_activations_and_probes": {
+  "stage_2b_pilots_done": "2026-12-27, section 11, thirty-first revision: operator pressure and own stopped by their gates, operator benign by the lead",
+  "probe_choice_locked": null,
+  "h1d_margin_decided": "2026-12-25, section 11, twenty-eighth revision: 0.15 with a 90% CI, final",
+  "read_point_decided": null,
+  "power_at_the_better_end_checked": null
+ },
+ "extra_t6_generation": {
+  "states_and_rules_fixed": "2026-12-25, section 11, twenty-eighth revision: 130 states, all of them, no stopping rule",
+  "states_sha256": "e9a7b53ab5f8c5f0",
+  "lead_approved_the_gpu_run": null
+ },
+ "t6_probe_scoring": {
+  "extra_t6_runs_finished": null,
+  "blind_check_of_20_extra_branches": null,
+  "h1_power_and_k60_simulations_rerun": null
+ }
+}
