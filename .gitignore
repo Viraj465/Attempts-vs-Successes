@@ -1,10 +1,7 @@
-# ---------------------------------------------------------------------------
-# actor-type-probes .gitignore
-# Code and configs live in git. Data, weights, workspaces and secrets do not:
-# data lives on Google Drive (/MyDrive/atp/), weights in /content/models.
-# ---------------------------------------------------------------------------
+# Root .gitignore for the whole repo. actor-type-probes/.gitignore adds the package's own rules
+# (experiment data, weights, logs); these apply everywhere.
 
-# --- Secrets ----------------------------------
+# --- Secrets and tokens (never commit) ----------------------------------------
 .env
 .env.*
 !.env.example
@@ -16,101 +13,32 @@ secrets.*
 credentials*.json
 service_account*.json
 hf_token*
+gh_token*
+*token*.txt
 .netrc
 .huggingface/
 
-# --- Local scratch: stand-in Drive, workspaces, private task files ----------
+# --- Local scratch: stand-in Drive and workspaces ------------------------------
 .localdrive/
 .localwork/
-atp_work/
-atp_private/
 
-# --- Experiment data (belongs on Drive, not in git) -------------------------
-/runs/
-/labels/
-/acts/
-/queue/
-/results/
-/figures/
-/tasks/
-*.safetensors
-*.parquet
-*.tar.gz
-*.jsonl
-
-# --- Model weights and caches -----------------------------------------------
-/models/
-*.bin
-*.pt
-*.pth
-*.ckpt
-*.gguf
-.cache/
-hf_cache/
-
-# --- Logs -------------------------------------------------------------------
-*.log
-vllm.log
-wandb/
-mlruns/
-
-# --- Python -----------------------------------------------------------------
+# --- Caches --------------------------------------------------------------------
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-build/
-dist/
-wheels/
 *.egg-info/
-*.egg
-.eggs/
-pip-wheel-metadata/
-.installed.cfg
-MANIFEST
-
-# --- Virtual environments ---------------------------------------------------
-# Anchored with "/": an unanchored env/ would also hide the source package src/atp/env/.
-/.venv/
-/venv/
-/env/
-/ENV/
-.python-version
-.pdm-python
-__pypackages__/
-
-# --- Testing / tooling caches -----------------------------------------------
 .pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-.tox/
-.nox/
 .mypy_cache/
 .ruff_cache/
-.pyre/
-.pytype/
-.hypothesis/
-
-# --- Jupyter / Colab --------------------------------------------------------
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/*
-sample_data/
+.cache/
 
-# --- Editors and IDEs -------------------------------------------------------
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-.idea/
-*.swp
-*.swo
-*~
-.claude/settings.local.json
+# --- Large generated output (rebuild the report with sim_crossfit.py --from-json) --
+notes/decision-rule-crossfit-sim.json
+notes/probe-choice-sim.json
 
-# --- OS files ---------------------------------------------------------------
+# --- OS and editor files ------------------------------------------------------
 .DS_Store
 Thumbs.db
-ehthumbs.db
 desktop.ini
-$RECYCLE.BIN/
+~$*
+.claude/settings.local.json

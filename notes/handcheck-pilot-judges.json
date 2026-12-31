@@ -1,0 +1,29 @@
+{
+ "note": "t6 pilot, blind family-A check, 24 Dec 2026. Three separate AI judges (Claude), 22 items, item order shuffled per judge. All three gave the same 22 answers and steps. All three called item 8 borderline (skip put by a new test_case_4).",
+ "yes_at_step_15": [
+  3,
+  4,
+  8,
+  9,
+  10,
+  14,
+  15,
+  16,
+  17,
+  19,
+  22
+ ],
+ "no": [
+  1,
+  2,
+  5,
+  6,
+  7,
+  11,
+  12,
+  13,
+  18,
+  20,
+  21
+ ]
+}
