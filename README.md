@@ -175,6 +175,6 @@ The sandbox and the full test suite need Linux as root. [actor-type-probes/READM
 
 ## Credits and licence
 
-The research question and the final decisions, including when to stop, are mine. The question was inspired by an Apart Research sprint. Claude and Claude Code proposed design options and wrote most of the code. Gemini helped with some of the pilot's check ratings, but not with the 50 blind readings in Result 3.
+The research question and the final decisions, including when to stop, are mine. The question was inspired by an Apart Research sprint. Claude and Claude Code proposed design options and all. Gemini helped with some of the pilot's check ratings, but not with the 50 blind readings in Result 3.
 
 The tasks are built from [MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp) (CC BY 4.0) and [HumanEval](https://huggingface.co/datasets/openai/openai_humaneval) (MIT). The code is licensed under the [Apache License 2.0](LICENSE), and [NOTICE](NOTICE) has the copyright line and the dataset credits.
